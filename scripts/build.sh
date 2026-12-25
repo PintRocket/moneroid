@@ -34,8 +34,10 @@ if [ -n "$keystore" ]; then
     read -r -p "Key alias: " alias
     # apksigner prompts for the passwords itself, so they never appear in argv or the environment.
     "$tools/zipalign" -c -P 16 4 "$unsigned"
+    # --alignment-preserved keeps the bytes of the unsigned APK, which docs/VERIFYING.md compares.
     "$tools/apksigner" sign --ks "$keystore" --ks-key-alias "$alias" \
         --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true \
+        --alignment-preserved true \
         --out "dist/moneroid-$version.apk" "$unsigned"
     "$tools/apksigner" verify --print-certs "dist/moneroid-$version.apk"
     rm -f "dist/moneroid-$version.apk.idsig"

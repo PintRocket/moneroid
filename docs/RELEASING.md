@@ -20,7 +20,9 @@ For the maintainer. The release key stays with the maintainer: no script, CI job
 3. Run the tests (CONTRIBUTING.md), then `scripts/verify-reproducible.sh`. Run `./gradlew --stop` in between.
 4. `MONEROID_COMMIT=$(git rev-parse HEAD) scripts/build.sh`, then sign `dist/moneroid-<version>-unsigned.apk` on the computer
    that holds the key, with `apksigner` from the Android SDK build tools (it asks for the password):
-   `apksigner sign --ks moneroid-release.p12 --ks-key-alias moneroid --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --out moneroid-<version>.apk moneroid-<version>-unsigned.apk`.
+   `apksigner sign --ks moneroid-release.p12 --ks-key-alias moneroid --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --alignment-preserved true --out moneroid-<version>.apk moneroid-<version>-unsigned.apk`.
+   Without `--alignment-preserved true` apksigner moves the files inside the APK, and the comparison in
+   [VERIFYING.md](VERIFYING.md) fails. Run that comparison on the signed APK.
    Check the fingerprint against [VERIFYING.md](VERIFYING.md) and write the signed APK's SHA-256 into `SHA256SUMS`.
    If the key is on the build machine, `scripts/build.sh --sign <keystore>` does all of this.
 5. Test the **signed APK** on a phone. It is minified and uses mainnet, unlike dev builds:
