@@ -75,7 +75,7 @@ int main() {
     {
         int fds[2]; socketpair(AF_UNIX, SOCK_STREAM, 0, fds);
         linger l{1, 0}; setsockopt(fds[1], SOL_SOCKET, SO_LINGER, &l, sizeof l);
-        (void)write(fds[1], "abc", 3);
+        EXPECT(write(fds[1], "abc", 3) == 3);
         close(fds[1]);  // EOF after 3 of 10: truncated (closeWithError maps to error or EOF)
         BodyStatus s = readBody(fds[0], 10, lim, out);
         EXPECT(s == BodyStatus::kTruncated || s == BodyStatus::kIoError);
