@@ -1,0 +1,1 @@
+Hardened, offline-first Monero wallet: isolated keys, Tor, no trackers

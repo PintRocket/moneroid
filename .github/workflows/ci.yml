@@ -1,0 +1,105 @@
+# Checks and reproducibility (docs/ARCHITECTURE.md "Reproducibility and release").
+# Builds unsigned APKs only: the release signing key never reaches CI.
+#
+#   checks: unit and native tests, lint, API and manifest policy checks, check-elf.sh.
+#   build-a / build-b: the same release APK on two runners (native libraries rebuilt from
+#     source in the pinned container on each), at different paths; compare: their SHA-256
+#     must match. The two builds run on separate runners so neither exhausts the other's memory.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push replaces the run of the older one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ABIS: arm64-v8a
+  SDK_PACKAGES: >-
+    platforms;android-37.2 build-tools;37.0.0 ndk;30.0.16248370 cmake;3.31.6
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      # Pinned by commit SHA (v7.0.1), not by tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive # Monero has its own: RandomX, supercop, …
+      - name: JDK 21, as docs/VERIFYING.md asks for
+        run: echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+      - name: Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" $SDK_PACKAGES >/dev/null
+      - name: Native libraries (pinned container, tag signature checked)
+        run: scripts/build-native.sh aarch64-linux-android all
+      - name: Tests, lint, policy checks
+        run: >-
+          ./gradlew --no-daemon -Pmoneroid.abis=$ABIS
+          :core:test :crypto-storage:testDebugUnitTest :network:testDebugUnitTest :wallet-service:testDebugUnitTest :app:testDebugUnitTest
+          :app:lintDebug checkApiPolicyDebug checkManifestPolicyDebug assembleRelease
+      - name: Native tests
+        run: |
+          scripts/build-native.sh x86_64-linux-android all
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/30.0.16248370" scripts/test-native.sh
+      - name: ELF hardening of shipped libraries
+        run: scripts/check-elf.sh app/build/outputs/apk/release/app-release-unsigned.apk
+
+  build-a:
+    if: github.event_name != 'pull_request' # hours of building; pull requests get the checks job
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    outputs:
+      sha256: ${{ steps.hash.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive # Monero has its own: RandomX, supercop, …
+          path: a
+      - run: echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" $SDK_PACKAGES >/dev/null
+      - run: cd a && scripts/build-native.sh aarch64-linux-android all
+      - run: cd a && ./gradlew --no-daemon -Pmoneroid.abis=$ABIS assembleRelease
+      - id: hash
+        run: echo "sha256=$(sha256sum a/app/build/outputs/apk/release/app-release-unsigned.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+  build-b:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    outputs:
+      sha256: ${{ steps.hash.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive # Monero has its own: RandomX, supercop, …
+          path: second/tree # a different path from build-a
+      - run: echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" $SDK_PACKAGES >/dev/null
+      - run: cd second/tree && scripts/build-native.sh aarch64-linux-android all
+      - run: cd second/tree && TZ=Pacific/Kiritimati ./gradlew --no-daemon -Pmoneroid.abis=$ABIS assembleRelease
+      - id: hash
+        run: echo "sha256=$(sha256sum second/tree/app/build/outputs/apk/release/app-release-unsigned.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+  compare:
+    needs: [build-a, build-b]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Same bytes from both runners
+        env:
+          A: ${{ needs.build-a.outputs.sha256 }}
+          B: ${{ needs.build-b.outputs.sha256 }}
+        run: |
+          echo "a: $A"; echo "b: $B"
+          if [ -z "$A" ] || [ "$A" != "$B" ]; then
+            echo "::error::release APKs differ; run scripts/verify-reproducible.sh locally for a diffoscope report"
+            exit 1
+          fi

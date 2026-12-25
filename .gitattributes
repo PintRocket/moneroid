@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ttf binary
+*.jar binary
+
+# Left out of GitHub's language statistics or folded in pull requests. The licenses go into the
+# APK, so git must not change their line endings: a clone would build a different APK.
+app/src/main/assets/licenses/** linguist-vendored -text
+gradle/verification-metadata.xml linguist-generated
+app/src/main/java/com/moneroid/app/ui/FontAwesome.kt linguist-generated

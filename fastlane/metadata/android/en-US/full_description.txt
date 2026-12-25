@@ -1,0 +1,17 @@
+Moneroid is a Monero wallet built on GrapheneOS-style principles: least privilege, no implicit network activity, isolated native code and reproducible builds.
+
+<b>Security</b>
+• The wallet engine (Monero's wallet2) runs in an isolated process with no permissions and no file access.
+• Wallet files are encrypted with your password and wrapped with a hardware-backed key.
+• Offline by default: Moneroid connects only to the node you tap, over Tor if you choose. A network log shows every request.
+• No storage permissions, no analytics, no crash reporting, no third-party services.
+
+<b>Features</b>
+• Several wallets, accounts and subaddresses; restore from seed, keys, view-only or multisig seed.
+• Send, receive with payment requests and QR codes, contacts, transaction history with notes.
+• Proofs (transaction, payment, spend, reserve), message and file signing.
+• Air-gapped signing and multisig (experimental), compatible with Monero GUI and CLI files.
+• Merchant view for shop counters.
+• Export and open wallet files; light and dark themes; English and German.
+
+<b>Please note:</b> Moneroid is new and has had no independent security audit. Write down your seed and start with a small amount.

@@ -1,0 +1,38 @@
+Moneroid build patch 0003: absolute compiler paths in toolchain.cmake/config.site
+(backport from Monero master)
+
+Applies on top of 0001 and 0002. Build files only; no Monero source changes.
+
+With 0001, android_CC/android_CXX are absolute paths into the NDK r30 prebuilt
+toolchain. v0.18's Makefile still prefixes @CC@/@CXX@ with $(toolchain_path), giving
+"<prefix>/native/bin/<prefix>/native/bin/...-clang". Upstream master substitutes
+$(host_CC)/$(host_CXX) unprefixed (contrib/depends/Makefile, toolchain.cmake rule);
+this does the same for both generated files. AR/RANLIB/NM/STRIP are unchanged, as on
+master.
+
+diff --git a/contrib/depends/Makefile b/contrib/depends/Makefile
+index 73c428c..7d5e070 100644
+--- a/contrib/depends/Makefile
++++ b/contrib/depends/Makefile
+@@ -151,8 +151,8 @@ $(host_prefix)/.stamp_$(final_build_id): $(native_packages) $(packages)
+ $(host_prefix)/share/config.site : config.site.in $(host_prefix)/.stamp_$(final_build_id)
+ 	$(AT)@mkdir -p $(@D)
+ 	$(AT)sed -e 's|@HOST@|$(host)|' \
+-            -e 's|@CC@|$(toolchain_path)$(host_CC)|' \
+-            -e 's|@CXX@|$(toolchain_path)$(host_CXX)|' \
++            -e 's|@CC@|$(host_CC)|' \
++            -e 's|@CXX@|$(host_CXX)|' \
+             -e 's|@AR@|$(toolchain_path)$(host_AR)|' \
+             -e 's|@RANLIB@|$(toolchain_path)$(host_RANLIB)|' \
+             -e 's|@NM@|$(toolchain_path)$(host_NM)|' \
+@@ -171,8 +171,8 @@ $(host_prefix)/share/config.site : config.site.in $(host_prefix)/.stamp_$(final_
+ $(host_prefix)/share/toolchain.cmake : toolchain.cmake.in $(host_prefix)/.stamp_$(final_build_id)
+ 	$(AT)@mkdir -p $(@D)
+ 	$(AT)sed -e 's|@HOST@|$(host)|' \
+-            -e 's|@CC@|$(toolchain_path)$(host_CC)|' \
+-            -e 's|@CXX@|$(toolchain_path)$(host_CXX)|' \
++            -e 's|@CC@|$(host_CC)|' \
++            -e 's|@CXX@|$(host_CXX)|' \
+             -e 's|@AR@|$(toolchain_path)$(host_AR)|' \
+             -e 's|@RANLIB@|$(toolchain_path)$(host_RANLIB)|' \
+             -e 's|@NM@|$(toolchain_path)$(host_NM)|' \

@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Source strings (en-US). Translations are managed on Weblate: see docs/TRANSLATING.md.
+     Translators: the seed_* and password_* warnings are security-critical. Keep their
+     meaning exact and never drop a placeholder. -->
+<resources>
+    <string name="app_name" translatable="false">Moneroid</string>
+
+    <string name="wallet_process_disconnected">Starting the wallet process…</string>
+    <!-- %1$d: protocol version reported by the wallet process -->
+    <string name="wallet_process_incompatible">Wallet process: incompatible protocol v%1$d. Reinstall the app.</string>
+    <!-- Shown when native code in the isolated wallet process could open a network socket or read app files. %1$d is a diagnostic bitmask. -->
+    <string name="wallet_process_sandbox_broken">Wallet process: sandbox check failed (code %1$d). The wallet will not start on this device.</string>
+
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Wallet list -->
+    <string name="create_wallet">Create new wallet</string>
+    <string name="restore_wallet">Restore from seed</string>
+    <string name="network_stagenet">Stagenet only. Test coins have no value.</string>
+
+    <!-- Open -->
+    <string name="open_wallet">Open</string>
+    <string name="password">Password</string>
+    <string name="password_wrong">Wrong password.</string>
+    <!-- %1$d: seconds until the next attempt is allowed -->
+    <string name="password_wait">Too many wrong passwords. Try again in %1$d s.</string>
+    <string name="opening">Opening…</string>
+
+    <!-- Create / restore -->
+    <string name="wallet_name">Wallet name</string>
+    <string name="wallet_name_invalid">Enter a name (up to 64 characters).</string>
+    <string name="password_confirm">Repeat password</string>
+    <string name="password_mismatch">The passwords don\'t match.</string>
+    <string name="password_hint">This password encrypts the wallet file, as in the official Monero wallets. You need it to open the wallet. Without it, only the seed can restore the wallet.</string>
+    <string name="strength_empty">No password</string>
+    <string name="strength_pin">Numbers only (PIN)</string>
+    <string name="strength_weak">Weak (estimate)</string>
+    <string name="strength_fair">Fair (estimate)</string>
+    <string name="strength_strong">Strong (estimate)</string>
+    <string name="password_warning_title">Weak password</string>
+    <string name="password_warning">Anyone who gets a copy of this wallet file can try passwords offline, fast. A PIN or a short password can be found in minutes. A long passphrase of random words is much safer.</string>
+    <string name="use_anyway">Use it anyway</string>
+    <string name="change_password">Change it</string>
+    <string name="next">Next</string>
+    <string name="cancel">Cancel</string>
+    <string name="creating">Creating…</string>
+
+    <string name="seed_title">Your seed</string>
+    <string name="seed_warning">These 25 words are the wallet. Anyone who has them can spend your coins. Write them down on paper, in order, and keep them offline. Never type them into a website or share a photo of them.</string>
+    <string name="seed_written">I have written them down</string>
+    <string name="seed_check_title">Check your backup</string>
+    <!-- %1$d: word position, 1-25 -->
+    <string name="seed_check_word">Word %1$d</string>
+    <string name="seed_check_wrong">That doesn\'t match. Look at your written copy again.</string>
+    <string name="seed_check_back">Show the seed again</string>
+    <string name="finish">Finish</string>
+
+    <string name="restore_seed">Seed (25 words)</string>
+    <string name="restore_height">Restore height or date (YYYY-MM-DD)</string>
+    <string name="restore_height_hint">The wallet scans the chain from this block. Enter a block number, or a date before the wallet\'s first transaction: the block is estimated as in Monero GUI, a month early to be safe. Empty or 0 scans everything (slow).</string>
+    <string name="restore_height_invalid">Enter a block number or a date as YYYY-MM-DD.</string>
+    <!-- %1$d: estimated block height -->
+    <string name="restore_height_from_date">Scanning starts at block %1$d.</string>
+    <string name="seed_passphrase_use">Use a seed passphrase (optional)</string>
+    <string name="seed_passphrase">Seed passphrase</string>
+    <string name="seed_passphrase_confirm">Repeat seed passphrase</string>
+    <string name="seed_passphrase_mismatch">The seed passphrases don\'t match.</string>
+    <string name="seed_passphrase_create_hint">The 25 words you will see are encrypted with this passphrase. Restoring the wallet needs both the words and the passphrase. If you lose the passphrase, the words alone restore a different, empty wallet. This is the "seed offset passphrase" of Monero GUI and CLI.</string>
+    <string name="seed_passphrase_restore_hint">Only if the seed was created with a passphrase. A wrong or missing passphrase restores a different, empty wallet, without any error.</string>
+    <string name="restore_seed_invalid">That seed isn\'t valid. Check the words and their order.</string>
+    <string name="restore">Restore</string>
+    <string name="restoring">Restoring…</string>
+
+    <!-- %1$d: status code -->
+    <string name="wallet_error">Something went wrong (code %1$d). Nothing was changed.</string>
+    <string name="wallet_corrupt">This wallet\'s files can\'t be read on this device.</string>
+
+    <!-- Header and navigation -->
+    <string name="lock">Lock</string>
+    <string name="exit_wallet">Exit wallet</string>
+    <string name="sync_not_connected">Not connected</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_advanced">Advanced</string>
+    <string name="account_menu">Accounts</string>
+
+    <!-- Home -->
+    <string name="balance_unlocked">Unlocked</string>
+    <string name="show_full_balance">Show full balance</string>
+    <string name="send">Send</string>
+    <string name="receive">Receive</string>
+    <string name="contacts">Contacts</string>
+    <string name="transactions">Transactions</string>
+    <string name="transactions_empty">No transactions yet.</string>
+    <!-- %1$s: amount, e.g. "0.00" -->
+    <string name="amount_xmr">%1$s XMR</string>
+
+    <!-- Accounts -->
+    <string name="accounts">Accounts</string>
+    <string name="save">Save</string>
+    <!-- %1$d: account number -->
+    <string name="account_number">Account #%1$d</string>
+    <!-- Node and sync -->
+    <string name="settings_node">Node</string>
+    <string name="settings_interface">Interface</string>
+    <string name="sync_node_error">Can\'t reach the node. Trying again.</string>
+    <string name="sync_connecting_tor">Connecting through Tor</string>
+    <string name="sync_connecting_clearnet">Connecting over clearnet</string>
+    <!-- %1$d: percent -->
+    <string name="sync_syncing_tor">Syncing through Tor, %1$d%%</string>
+    <!-- %1$d: percent -->
+    <string name="sync_syncing_clearnet">Syncing over clearnet, %1$d%%</string>
+    <string name="sync_synced_tor">Synced through Tor</string>
+    <string name="sync_synced_clearnet">Synced over clearnet</string>
+    <string name="sync_no_wallet">Connected. Open a wallet to sync.</string>
+    <string name="sync_channel">Sync</string>
+    <string name="sync_notification">Syncing…</string>
+    <string name="node_connection">Connection</string>
+    <string name="node_icons_help">What the status icons mean</string>
+    <string name="legend_syncing_tor">Syncing through Tor; the number is the progress in percent</string>
+    <string name="legend_syncing_clearnet">Syncing over clearnet</string>
+    <string name="legend_synced_tor">Synced through Tor</string>
+    <string name="legend_synced_clearnet">Synced over clearnet</string>
+    <string name="legend_not_connected">Not connected, or the node can\'t be reached</string>
+    <string name="go_offline">Go offline now</string>
+    <string name="node_list">Nodes</string>
+    <string name="node_add">Add</string>
+    <string name="node_empty">Search the internet for “Monero public nodes”.</string>
+    <string name="node_edit">Edit node</string>
+    <string name="node_delete">Delete</string>
+    <!-- %1$s: node address -->
+    <string name="node_new">Add node</string>
+    <string name="node_edit_title">Edit node</string>
+    <string name="node_address">Address</string>
+    <string name="node_port">Port</string>
+    <string name="node_http">Plain http:// works only for .onion addresses. Other nodes need https://.</string>
+    <string name="node_login">Login (optional)</string>
+    <string name="node_password">Password</string>
+    <string name="node_invalid">Check the address. Example: https://node.example.org:18089</string>
+    <string name="node_trusted_warning">wallet2 relaxes some privacy protections toward a trusted node. Leave this off for any node someone else runs.</string>
+    <string name="node_trusted">Trusted node (one you run yourself)</string>
+    <string name="node_tor_needs_proxy">This node is only reached through the proxy. Enter one below, e.g. Orbot: 127.0.0.1, port 9050.</string>
+    <string name="proxy_title">Tor proxy</string>
+    <string name="proxy_host">IP address</string>
+    <string name="proxy_invalid">Enter an IP address and port, e.g. 127.0.0.1 and 9050, or leave both empty.</string>
+    <!-- %1$d node height, %2$d blocks scanned -->
+    <string name="sync_blocks">Blocks: %1$d/%2$d</string>
+    <!-- Receive -->
+    <string name="storage_failed">Moneroid can\'t read its storage. Nothing was changed. Restart the phone and open Moneroid again. If this stays, clear the app\'s data in the Android settings and restore your wallets from their seeds.</string>
+    <string name="loading">Loading…</string>
+    <string name="receive_tab_address">Address</string>
+    <string name="receive_tab_request">Payment request</string>
+    <string name="receive_unavailable">No addresses for this account.</string>
+    <string name="receive_amount">Amount (XMR)</string>
+    <string name="receive_amount_invalid">A number with up to 12 decimals, e.g. 1.25</string>
+    <string name="receive_description">Description</string>
+    <string name="receive_name">Your name</string>
+    <string name="receive_qr">QR code</string>
+    <string name="receive_copy_address">Copy address</string>
+    <string name="receive_copy_request">Copy request</string>
+    <string name="receive_addresses">Addresses</string>
+    <string name="receive_new">New</string>
+    <string name="receive_new_title">New address</string>
+    <string name="receive_rename">Rename address</string>
+    <string name="receive_used">Used</string>
+    <string name="receive_unused">Unused</string>
+    <!-- Transactions -->
+    <!-- %1$d shown, %2$d all -->
+    <string name="tx_filter">Filter transactions</string>
+    <string name="tx_search">ID, address, note, amount, block</string>
+    <string name="tx_all">All</string>
+    <string name="tx_received">Received</string>
+    <string name="tx_sent">Sent</string>
+    <string name="tx_pending">Pending</string>
+    <string name="tx_failed">Failed</string>
+    <string name="tx_locked">Locked</string>
+    <string name="tx_no_match">No transactions match.</string>
+    <string name="tx_truncated">Only the newest 20000 transactions are shown.</string>
+    <!-- %1$s: short address -->
+    <string name="tx_to">To %1$s</string>
+    <!-- %1$s: amount -->
+    <!-- %1$d of %2$d confirmations; quantity: %1$d -->
+    <string name="tx_unlock_height">Non-standard unlock time: can\'t be spent before block %1$d.</string>
+    <string name="tx_unlock_time">Non-standard unlock time: can\'t be spent before %1$s.</string>
+    <string name="tx_id">Transaction ID</string>
+    <string name="tx_fee">Fee</string>
+    <string name="tx_height">Block height</string>
+    <string name="tx_confirmations">Confirmations</string>
+    <string name="tx_payment_id">Payment ID</string>
+    <string name="tx_note_hint">Stored only in this wallet on this device. Never sent to the node or the other side.</string>
+    <string name="language">Language</string>
+    <!-- Only this option is translated: languages are listed in their own names. -->
+    <string name="language_system">System default</string>
+    <!-- Send -->
+    <string name="done">Done</string>
+    <string name="send_needs_sync">Connect to a node and wait until the wallet is synced. Sending from an unsynced wallet can fail or reuse spent funds.</string>
+    <string name="send_address">Address</string>
+    <string name="send_amount">Amount</string>
+    <string name="send_all">All</string>
+    <string name="send_remove">Remove recipient</string>
+    <string name="send_add">Add</string>
+    <!-- %1$d: recipient limit -->
+    <plurals name="send_max_recipients">
+        <item quantity="one">Up to %1$d recipients per transaction.</item>
+        <item quantity="other">Up to %1$d recipients per transaction.</item>
+    </plurals>
+    <string name="send_all_one_recipient">Sending the full balance goes to one recipient.</string>
+    <string name="send_priority">Priority</string>
+    <string name="priority_auto">Auto</string>
+    <string name="priority_slow">Low</string>
+    <string name="priority_normal">Normal</string>
+    <string name="priority_fast">High</string>
+    <string name="priority_fastest">Highest</string>
+    <string name="send_add_description">Description</string>
+    <string name="send_preparing">Preparing…</string>
+    <string name="send_review">Review</string>
+    <!-- %1$d: number of transactions, %2$s: total fee -->
+    <plurals name="send_split">
+        <item quantity="one">This will be sent as %1$d transaction, total fee %2$s XMR.</item>
+        <item quantity="other">This will be sent as %1$d transactions, total fee %2$s XMR.</item>
+    </plurals>
+    <!-- %1$d of %2$d -->
+    <string name="send_tx_n">Transaction %1$d of %2$d</string>
+    <string name="send_fee">Fee: %1$s XMR</string>
+    <!-- %1$s amount, %2$s fee -->
+    <string name="send_final">Check every address. A sent transaction can\'t be reversed.</string>
+    <string name="send_fee_high">This fee is unusually high</string>
+    <string name="send_fee_high_detail">It is more than %1$d× the usual fee. The node suggests the fee when a transaction is created, so that node may be faulty or dishonest. Cancel, and create the payment again with another node.</string>
+    <string name="send_mismatch">The wallet built a transaction that doesn\'t match what you entered. Nothing was sent.</string>
+    <plurals name="send_sent">
+        <item quantity="one">Sent.</item>
+        <item quantity="other">Sent: %1$d transactions.</item>
+    </plurals>
+    <!-- %1$d sent of %2$d; %3$s: reason -->
+    <plurals name="send_partial">
+        <item quantity="one">Only %1$d of %2$d transactions were sent: %3$s</item>
+        <item quantity="other">Only %1$d of %2$d transactions were sent: %3$s</item>
+    </plurals>
+    <string name="send_failed">Nothing was sent: %1$s</string>
+    <!-- %1$s available, %2$s needed -->
+    <string name="send_not_enough">Not enough money. Available %1$s XMR, needed %2$s XMR (fee included).</string>
+    <string name="send_not_unlocked">Not enough unlocked money yet. Unlocked %1$s XMR, needed %2$s XMR. Received money unlocks after 10 confirmations.</string>
+    <string name="send_not_possible">The wallet couldn\'t build this transaction. Try a smaller amount or fewer recipients.</string>
+    <string name="send_network">The node didn\'t answer or answered wrongly. Check the connection and try again.</string>
+    <string name="send_rejected">The node refused the transaction.</string>
+    <string name="send_maybe_sent">The node didn\'t confirm the payment. It may still have been sent. Wait about 10 minutes, sync, and check the history before you send again.</string>
+    <string name="send_password_title">Wallet password</string>
+    <!-- %1$d: seconds -->
+    <string name="scan_qr">Scan QR code</string>
+    <string name="scan_hint">Point the camera at a QR code. Nothing is saved or sent.</string>
+    <string name="scan_denied">Camera access is off. Paste the address instead, or allow the camera for Moneroid in system settings.</string>
+    <string name="contacts_hint">Tap a contact to send to it. Stored encrypted with the wallet.</string>
+    <string name="contacts_add">Add</string>
+    <string name="contacts_empty">No contacts yet.</string>
+    <string name="contacts_no_name">No name</string>
+    <string name="contacts_edit_title">Edit contact</string>
+    <string name="contacts_name">Name</string>
+    <string name="contacts_integrated">Integrated address: its payment ID is saved with the contact.</string>
+    <string name="contacts_delete">Delete</string>
+    <string name="contacts_delete_title">Delete this contact?</string>
+    <string name="contacts_changed">The contacts changed meanwhile. Go back and try again.</string>
+    <string name="search">Search</string>
+    <string name="send_address_invalid">Not a valid address for this network.</string>
+    <!-- Password prompt, Advanced, proofs, Settings › Wallet -->
+    <string name="ok">OK</string>
+    <string name="copy">Copy</string>
+    <string name="advanced_prove">Prove</string>
+    <string name="advanced_sign">Sign</string>
+    <string name="proof_check">Check</string>
+    <string name="proof_reserve_hint">Proves that this wallet holds at least an amount, without revealing your balance. The proof reveals which outputs are yours and shows when they are spent.</string>
+    <string name="proof_needs_node">This needs a connected node. The node learns the transaction ID.</string>
+    <string name="proof_txid">Transaction ID</string>
+    <string name="proof_message">Message (optional)</string>
+    <string name="proof_signature">Proof</string>
+    <string name="proof_reserve_all">Whole balance of all accounts</string>
+    <string name="proof_reserve_amount">Amount (XMR)</string>
+    <string name="proof_reserve_account">From account #%1$d.</string>
+    <string name="proof_valid">Proof is valid</string>
+    <string name="proof_invalid">Proof is not valid</string>
+    <string name="proof_received">Received: %1$s XMR</string>
+    <string name="proof_in_pool">in the pool, not yet in a block</string>
+    <plurals name="proof_confirmations">
+        <item quantity="one">%1$d confirmation</item>
+        <item quantity="other">%1$d confirmations</item>
+    </plurals>
+    <string name="proof_reserve_result">Proven: %1$s XMR · Spent since: %2$s XMR</string>
+    <string name="proof_reserve_spent_warning">Some of the proven outputs are already spent. The wallet holds less than the proof shows.</string>
+    <string name="proof_error_network">Couldn\'t reach the node. Connect and try again.</string>
+    <string name="proof_error_not_found">This phone doesn\'t have that. Transaction keys are only stored for transactions sent from this wallet file.</string>
+    <string name="proof_error_input">Check the transaction ID, address and proof.</string>
+    <string name="proof_error_refused">The wallet couldn\'t do this: %1$s</string>
+    <string name="sign_sign">Sign</string>
+    <string name="sign_verify">Verify</string>
+    <string name="sign_message">Message</string>
+    <string name="sign_file_hint">Up to 16 MiB. Only the file you choose is read.</string>
+    <string name="sign_with">Signs with the main address %1$s.</string>
+    <string name="sign_view_key">Sign with the view key instead of the spend key</string>
+    <string name="sign_valid_spend">Valid signature (spend key)</string>
+    <string name="sign_valid_view">Valid signature (view key)</string>
+    <string name="sign_invalid">Signature is not valid for this address</string>
+    <string name="sign_old_format">Old signature format.</string>
+    <string name="sign_error_file">Couldn\'t read the file.</string>
+    <string name="sign_error_too_large">Too large. The limit is 16 MiB.</string>
+    <string name="tx_show_key">Show transaction key</string>
+    <string name="tx_create_payment_proof">Create payment proof</string>
+    <string name="settings_wallet">Wallet</string>
+    <string name="wallet_rename">Rename</string>
+    <string name="wallet_change_password">Change password</string>
+    <string name="wallet_password_changed">Password changed.</string>
+    <string name="password_current">Current password</string>
+    <string name="password_new">New password</string>
+    <string name="wallet_show_seed">Show seed</string>
+    <string name="wallet_seed_passphrase_hint">If this wallet was created or restored with a seed passphrase, the seed is shown with it applied.</string>
+    <string name="wallet_show_keys">Show keys</string>
+    <string name="wallet_hide">Hide</string>
+    <string name="keys_warning">The secret spend key can spend your coins. The secret view key shows all your incoming payments. Never share them.</string>
+    <string name="keys_address">Main address</string>
+    <string name="keys_view_secret">Secret view key</string>
+    <string name="keys_view_public">Public view key</string>
+    <string name="keys_spend_secret">Secret spend key</string>
+    <string name="keys_spend_public">Public spend key</string>
+    <string name="wallet_auto_lock">Auto-lock</string>
+    <string name="wallet_restore_height">Restore height</string>
+    <string name="wallet_height_hint">The wallet scans from this block. Lower finds older payments; it takes longer. Changing it starts a rescan.</string>
+    <string name="wallet_rescan">Rescan</string>
+    <string name="wallet_rescan_confirm">The wallet scans again from the restore height. Notes and contacts stay.</string>
+    <string name="wallet_rescan_started">Rescan started.</string>
+    <string name="wallet_info_network">Network</string>
+    <string name="wallet_info_type">Type</string>
+    <string name="wallet_type_full">Full wallet</string>
+    <string name="wallet_type_view_only">View-only</string>
+    <string name="wallet_close">Close wallet</string>
+    <string name="wallet_delete">Delete wallet</string>
+    <string name="wallet_delete_confirm">This deletes “%1$s” from this phone. Without the seed, the coins are lost. Make sure the seed is written down.</string>
+    <!-- Offline signing -->
+    <string name="advanced_offline">Offline</string>
+    <string name="restore_from_seed">Seed</string>
+    <string name="restore_view_only">View-only</string>
+    <string name="restore_view_only_hint">For the online phone in offline signing. It sees incoming payments but can\'t spend. Scan the QR from Settings › Wallet on the phone with the full wallet, or type the main address and secret view key.</string>
+    <string name="restore_view_address">Main address</string>
+    <string name="restore_view_key">Secret view key</string>
+    <string name="restore_view_key_mismatch">This view key doesn\'t belong to this address.</string>
+    <string name="restore_view_invalid">Enter the main address (not a subaddress) and the 64-character secret view key.</string>
+    <string name="wallet_view_only_qr">Show view-only QR</string>
+    <string name="wallet_view_only_qr_warning">This QR holds the secret view key. With it, anyone can see all incoming payments, but can\'t spend. Scan it only with your own online phone.</string>
+    <string name="cold_online_intro">This is a view-only wallet: the online phone. The phone with the full wallet stays offline and signs. Move the files between the phones yourself, for example on a USB stick or SD card.</string>
+    <string name="cold_online_needs_node">Steps 2 and 4 need a connected node.</string>
+    <string name="cold_offline_intro">This is a full wallet: the offline phone. Keep this phone off the network. It reads files from the online phone and writes files back.</string>
+    <string name="cold_offline_connected">This wallet is connected to a node. For offline signing, keep this phone offline.</string>
+    <string name="cold_export_outputs">Export outputs</string>
+    <string name="cold_export_outputs_hint">Saves the outputs this wallet has seen. Import them on the offline phone.</string>
+    <plurals name="cold_outputs_saved">
+        <item quantity="one">Saved %1$d output.</item>
+        <item quantity="other">Saved %1$d outputs.</item>
+    </plurals>
+    <string name="cold_import_outputs">Import outputs</string>
+    <string name="cold_import_outputs_hint">Reads the outputs file from the online phone.</string>
+    <plurals name="cold_outputs_imported">
+        <item quantity="one">Imported %1$d output.</item>
+        <item quantity="other">Imported %1$d outputs.</item>
+    </plurals>
+    <string name="cold_export_key_images">Export key images</string>
+    <string name="cold_export_key_images_hint">Saves the key images of those outputs. The online phone needs them to see which outputs are spent.</string>
+    <plurals name="cold_key_images_saved">
+        <item quantity="one">Saved %1$d key image.</item>
+        <item quantity="other">Saved %1$d key images.</item>
+    </plurals>
+    <string name="cold_import_key_images">Import key images</string>
+    <string name="cold_import_key_images_hint">Reads the key images file from the offline phone, so the balance shows what is spent. The node is asked which ones are spent, so it learns which outputs are yours: this needs the Trusted node option, as in Monero GUI.</string>
+    <string name="cold_key_images_imported">Imported. Spent: %1$s XMR · Unspent: %2$s XMR</string>
+    <string name="cold_create_unsigned">Create the transaction</string>
+    <string name="cold_create_unsigned_hint">Use Send as usual. On this wallet, the last step saves an unsigned transaction file instead of sending.</string>
+    <string name="cold_save_unsigned">Save for signing</string>
+    <string name="cold_unsigned_hint">Nothing is sent yet. Sign the file on the offline phone, then submit it here in Advanced › Offline.</string>
+    <string name="cold_unsigned_saved">Unsigned transaction saved</string>
+    <string name="cold_unsigned_saved_hint">Sign it on the offline phone (Advanced › Offline › Sign), then submit the signed file here.</string>
+    <string name="cold_sign">Sign a transaction</string>
+    <string name="cold_sign_hint">Reads the unsigned file from the online phone and shows what it does. Check every address and amount before signing.</string>
+    <string name="cold_choose_unsigned">Choose the unsigned file</string>
+    <string name="cold_sign_and_save">Sign and save</string>
+    <string name="cold_signed">Signed. Take the file to the online phone and submit it there.</string>
+    <plurals name="cold_summary_txs">
+        <item quantity="one">%1$d transaction</item>
+        <item quantity="other">%1$d transactions</item>
+    </plurals>
+    <string name="cold_summary_no_destinations">This file pays no one.</string>
+    <string name="cold_summary_change">Change: %1$s XMR back to %2$s</string>
+    <string name="cold_summary_no_change">No change</string>
+    <string name="cold_summary_ring">Ring size: %1$d</string>
+    <string name="cold_summary_payment_id">Payment ID: %1$s</string>
+    <string name="cold_summary_dummy">Dummy outputs: %1$d</string>
+    <string name="cold_summary_import">Outputs to import: %1$d</string>
+    <string name="cold_submit_signed">Submit the signed transaction</string>
+    <string name="cold_submit_signed_hint">Reads the signed file from the offline phone, shows it, and sends it to the node.</string>
+    <string name="cold_choose_signed">Choose the signed file</string>
+    <string name="cold_submitted">Sent</string>
+    <string name="cold_error_file">Couldn\'t read or write the file.</string>
+    <string name="cold_error_rejected">The wallet refused this file: %1$s</string>
+    <string name="cold_error_too_large">Too large. The limit is 16 MiB.</string>
+    <string name="cold_error_trusted">Importing key images needs a trusted node. Turn on Trusted node for this node in Settings › Node.</string>
+    <string name="cold_error_type">This needs the other kind of wallet: a full wallet on the offline phone, a view-only wallet on the online phone.</string>
+    <string name="home_missing_key_images">This balance may include money already spent. Import key images from the offline phone: Advanced › Offline.</string>
+    <!-- Multisig -->
+    <string name="advanced_multisig">Multisig</string>
+    <string name="create_multisig_wallet">New multisig wallet</string>
+    <string name="create_multisig_intro">A multisig wallet needs several people to agree before money can be spent. Each member creates one on their own phone, then you exchange messages under Advanced › Multisig.</string>
+    <string name="multisig_understand">I understand the risk</string>
+    <string name="multisig_warning_upstream">Multisig is an experimental feature and may have bugs. Things that could go wrong include: funds sent to a multisig wallet can\'t be spent at all, can only be spent with the participation of a malicious group member, or can be stolen by a malicious group member.</string>
+    <string name="multisig_setup_warning">Experimental. Only send small amounts to a multisig wallet.</string>
+    <string name="multisig_off">Multisig is off for this wallet. Turn it on in Settings › Wallet.</string>
+    <string name="multisig_not_new">Only a new, empty wallet can become multisig. Create one with “New multisig wallet” on the wallet list.</string>
+    <string name="multisig_round_first">Set up the group</string>
+    <string name="multisig_round_n">Round %1$d of %2$d</string>
+    <string name="multisig_my_message">Your message</string>
+    <string name="multisig_my_message_hint">Send it to every other member. It holds key material: share it only with the group.</string>
+    <string name="multisig_show_message">Show your message</string>
+    <string name="multisig_show_qr">Show as QR code</string>
+    <string name="multisig_hide_qr">Hide QR code</string>
+        <string name="multisig_group">Group</string>
+    <string name="multisig_group_hint">How many members, and how many of them must sign. Everyone must enter the same numbers.</string>
+    <string name="multisig_threshold">Signers needed</string>
+    <string name="multisig_members">Members</string>
+    <string name="multisig_group_invalid">Use 2 to 16 members, and 2 up to that many signers.</string>
+    <string name="multisig_others">Messages from the others</string>
+    <string name="multisig_others_hint">Paste or scan the message each other member shows for this round.</string>
+    <string name="multisig_other_n">Member %1$d</string>
+    <string name="multisig_continue">Continue</string>
+    <string name="multisig_ready">Multisig wallet, %1$d of %2$d</string>
+    <string name="multisig_seed_hint">Back up the multisig seed: Settings › Wallet › Show seed.</string>
+    <string name="multisig_needs_sync">Exchange sync info with the other members before you send or trust the balance.</string>
+    <string name="multisig_sync">Sync info</string>
+    <string name="multisig_sync_hint">Save yours and give it to every other member; import theirs. Do this after money arrives and after each transaction. Sync again after importing.</string>
+    <string name="multisig_export_info">Save my sync info</string>
+    <string name="multisig_import_info">Import others’ sync info</string>
+    <string name="multisig_info_saved">Sync info saved.</string>
+    <plurals name="multisig_info_imported">
+        <item quantity="one">Imported. %1$d output updated. Sync to see the new balance.</item>
+        <item quantity="other">Imported. %1$d outputs updated. Sync to see the new balance.</item>
+    </plurals>
+    <string name="multisig_create">Start a transaction</string>
+    <string name="multisig_create_hint">Use Send. It saves a file signed by you; pass it on to the next signer.</string>
+    <string name="multisig_cosign">Sign or send</string>
+    <string name="multisig_cosign_hint">Open a transaction file from another member. Sign it and pass it on, or send it once enough members have signed.</string>
+    <string name="multisig_choose_tx">Choose transaction file</string>
+    <string name="multisig_signatures">Signatures: %1$d of %2$d</string>
+    <string name="multisig_sign">Sign</string>
+    <string name="multisig_save_signed">Save signed file</string>
+    <string name="multisig_saved_partly">Saved. Pass the file on to the next signer.</string>
+    <string name="multisig_review_send">Review and send</string>
+    <string name="multisig_already_signed">You already signed this. Pass it on to another member.</string>
+    <string name="multisig_save_for_cosign">Save for co-signing</string>
+    <string name="multisig_unsigned_hint">Nothing is sent yet. The other members sign the file under Advanced › Multisig; the last one sends it.</string>
+    <string name="multisig_unsigned_saved_hint">Give the file to another member. They sign it under Advanced › Multisig.</string>
+    <string name="multisig_error_disabled">Multisig is off for this wallet. Turn it on in Settings › Wallet.</string>
+    <string name="multisig_error_sync">Exchange sync info with the other members first: Advanced › Multisig.</string>
+    <string name="multisig_error_invalid">These messages don’t fit this round. Check that each member’s message is from the same round and appears only once.</string>
+    <string name="restore_multisig">Multisig seed</string>
+    <string name="restore_multisig_seed">Multisig seed (hex)</string>
+    <string name="restore_multisig_invalid">This multisig seed is not valid, or the passphrase is wrong.</string>
+    <string name="wallet_multisig_enable">Enable multisig (experimental)</string>
+    <string name="wallet_multisig_seed">Multisig seed</string>
+    <string name="home_multisig_sync">The balance may be incomplete. Exchange sync info: Advanced › Multisig.</string>
+    <string name="multisig_previous">Your message from the last round</string>
+    <string name="multisig_show_previous">Show my last setup message</string>
+    <string name="multisig_hide_previous">Hide last setup message</string>
+    <string name="multisig_previous_hint">For members who haven’t finished that round yet.</string>
+    <string name="multisig_too_long">Too long for a QR code or copying (%1$d KB). Save it as a file and give that to the others.</string>
+    <string name="multisig_save_message">Save as file</string>
+    <string name="multisig_message_saved">Saved.</string>
+    <string name="multisig_load_files">Load messages from files</string>
+    <string name="multisig_other_from_file">Member %1$d: from file, %2$d KB</string>
+    <string name="multisig_remove">Remove</string>
+    <string name="multisig_message_file_bad">A file couldn’t be read or holds no setup message.</string>
+    <string name="multisig_clear_previous">Forget my last setup message</string>
+    <string name="multisig_saved_full">Saved. Any member can send it now.</string>
+    <!-- Wallet files -->
+    <string name="import_wallet">Open wallet file</string>
+    <string name="import_wallet_hint">Open a Monero wallet saved by Moneroid, Monero GUI or the CLI. It is copied into this app; the original file stays where it is.</string>
+    <string name="import_choose_keys">Choose the .keys file</string>
+    <string name="import_choose_cache">Choose the wallet file without .keys (optional)</string>
+    <string name="import_no_cache">Don’t use that file</string>
+    <string name="import_cache_hint">The file without .keys holds the history, contacts and notes. Without it they are rebuilt only partly by syncing from the restore height.</string>
+    <string name="import_password">Wallet file password</string>
+    <string name="import_corrupt">This file couldn’t be opened. It may be damaged, belong to another Monero network, or the second file may belong to another wallet.</string>
+    <string name="wallet_export">Export wallet files</string>
+    <string name="wallet_export_warning">The files leave this app’s protected storage. Only the wallet password protects them, and other apps or backup tools may read shared storage. Anyone with the files can try passwords without limits.</string>
+    <string name="wallet_export_weak">Your wallet password is weak. Consider changing it before exporting.</string>
+    <string name="wallet_export_done">Both wallet files saved.</string>
+    <string name="wallet_export_keys_only">Only the .keys file was saved. History, contacts and notes are not in it.</string>
+    <string name="wallet_multisig_seed_long">This multisig seed is too long to show (%1$d KB). Save it as a file.</string>
+    <string name="wallet_multisig_seed_save">Save seed as file</string>
+    <string name="wallet_multisig_seed_file_warning">The file is not encrypted. Anyone who reads it, including other apps or backup tools with access to that folder, gets your share of the multisig wallet. Move it to offline storage and delete it from the phone.</string>
+    <string name="wallet_multisig_seed_saved">Seed file saved.</string>
+    <string name="restore_multisig_load_file">Load seed from file</string>
+    <string name="restore_multisig_from_file">Seed from file, %1$d KB</string>
+    <!-- Merchant view -->
+    <string name="merchant_title">Merchant view</string>
+    <string name="merchant_intro">For a shop counter: no balance, no history. Each sale gets a fresh address, and this screen shows when it is paid.</string>
+    <string name="merchant_amount_hint">Leave empty for any amount.</string>
+    <string name="merchant_new_sale">Show payment code</string>
+    <string name="merchant_sale_label">Sale %1$s</string>
+    <string name="merchant_any_amount">Any amount</string>
+    <string name="merchant_waiting">Waiting for payment…</string>
+    <string name="merchant_partial">Received %1$s XMR so far: not the full amount.</string>
+    <string name="merchant_paid">Paid: %1$s XMR</string>
+    <string name="merchant_unconfirmed">Seen by the network, not yet in a block.</string>
+    <plurals name="merchant_confirmations">
+        <item quantity="one">%1$d confirmation</item>
+        <item quantity="other">%1$d confirmations</item>
+    </plurals>
+    <string name="merchant_next_sale">Next sale</string>
+    <string name="merchant_not_connected">Not connected to a node: payments won’t show until you connect.</string>
+    <string name="merchant_exit_hint">Leaving the merchant view needs the wallet password. While it is open the screen stays on and the wallet doesn’t lock for inactivity; turning the screen off still locks it.</string>
+    <!-- Hide balances, Log, Info -->
+    <string name="balance_hidden" translatable="false">••••• XMR</string>
+    <string name="hide_balances">Hide balances</string>
+    <string name="settings_log">Log</string>
+    <string name="settings_info">Info</string>
+    <string name="log_empty">No connections yet.</string>
+    <string name="log_export">Export</string>
+    <string name="log_clear">Clear</string>
+    <string name="log_exported">Log saved.</string>
+    <string name="log_export_failed">Couldn’t save the log.</string>
+    <string name="info_version">App version</string>
+    <string name="info_commit">Build commit</string>
+    <string name="info_monero">Monero version</string>
+    <string name="info_network">Network</string>
+    <string name="info_stagenet">Stagenet (test coins only)</string>
+    <string name="info_mainnet">Mainnet</string>
+    <string name="info_license">License</string>
+    <string name="info_source">Source code</string>
+    <string name="info_source_url" translatable="false">https://github.com/PintRocket/moneroid</string>
+    <string name="info_donate">Donations</string>
+    <string name="info_donate_address" translatable="false">45RHKM22peE58KDKebzsXATjmaRp4qH792gzwkDCBDH11uBYqLsQipF4tVrmPWzdnQQ2G93kLi4DjeK2w6haBjkEV69y3M4</string>
+    <string name="merchant_leave_title">Wallet password to leave the merchant view</string>
+    <string name="info_device_security">Device security</string>
+    <string name="root_warning_title">This phone appears to be rooted</string>
+    <string name="root_warning_found">Found: %1$s</string>
+    <string name="root_warning_body">On a rooted phone, any app granted root, or malware that gains it, can read Moneroid’s memory and files, see your seed and keys while they’re on screen, record your password as you type it, and change what you see before you confirm a payment. Android’s app sandbox and hardware-backed key storage can’t protect the wallet from root. Funds stolen this way can’t be recovered.</string>
+    <string name="root_warning_advice">Moneroid still works. For real funds, use a phone with a locked bootloader and no root, and keep the seed backup offline.</string>
+    <string name="root_warning_understand">I understand the risk</string>
+    <string name="root_warning_continue">Continue</string>
+    <string name="restore_from_keys">Keys</string>
+    <string name="restore_keys_hint">A full wallet from its main address, secret view key and secret spend key, as Monero GUI’s “Restore from keys”.</string>
+    <string name="restore_keys_mismatch">One of these keys doesn’t belong to this address.</string>
+    <string name="restore_spend_key">Secret spend key</string>
+    <!-- Shared by several screens -->
+    <string name="address_copied_of">Address of %1$s copied.</string>
+    <string name="balance_all">Balance all</string>
+    <string name="copy_address_of">Copy address of %1$s</string>
+    <string name="create_new">Create new</string>
+    <string name="label_for_account">Name of %1$s</string>
+    <string name="send_adv_key_images">Key images</string>
+    <string name="send_adv_key_images_sub">Export or import key images</string>
+    <string name="send_adv_offline">Offline transaction signing</string>
+    <string name="send_adv_offline_sub">Create an unsigned transaction, sign it offline, submit it</string>
+    <string name="send_adv_outputs">Outputs</string>
+    <string name="send_adv_outputs_sub">Choose which outputs this transaction spends</string>
+    <string name="send_advanced">Advanced</string>
+    <string name="send_all_label">Send entire balance</string>
+    <string name="send_choose_contact">Choose from contacts</string>
+    <string name="send_description_label">Description (kept only in this wallet)</string>
+    <string name="send_from">From</string>
+    <string name="send_n_of_max">%1$d of %2$d recipients</string>
+    <string name="send_node">Node</string>
+    <string name="send_problem_duplicate">The same address is in rows %1$s and %2$d.</string>
+    <string name="send_problem_integrated">Only one integrated address per transaction (rows %1$s).</string>
+    <string name="send_split_detail">This payment spends many small coins, which are too large for one transaction. Each transaction is broadcast and confirmed separately, with its own fee.</string>
+    <string name="send_total_label">Total</string>
+    <string name="tx_today">Today %1$s</string>
+    <plurals name="send_fees_n">
+        <item quantity="one">Fee (%1$d transaction)</item>
+        <item quantity="other">Fees (%1$d transactions)</item>
+    </plurals>
+    <plurals name="send_tx_summary">
+        <item quantity="one">%1$d recipient · fee %2$s</item>
+        <item quantity="other">%1$d recipients · fee %2$s</item>
+    </plurals>
+    <string name="monero" translatable="false">Monero</string>
+    <string name="node_kill_switch">Kill switch</string>
+    <string name="prove_payment_title">Prove a payment</string>
+    <string name="prove_payment_hint">Show that you sent a transaction. Leave the address empty to prove you spent it.</string>
+    <string name="prove_recipient">Recipient address</string>
+    <string name="prove_generate">Generate proof</string>
+    <string name="prove_reserve_title">Prove your balance</string>
+    <string name="prove_check_title">Check a proof</string>
+    <string name="prove_check_unknown">Moneroid doesn’t recognize this proof. Payment, spend and reserve proofs and transaction keys can be checked.</string>
+    <string name="sign_title">Sign a message</string>
+    <string name="sign_file_button">Sign a file…</string>
+    <string name="verify_title">Verify a signature</string>
+    <string name="verify_signature">Signature</string>
+    <string name="verify_file_button">Verify a file…</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="outputs_hint">The transaction spends only from the outputs you choose; the wallet picks among them. With All, every chosen output is spent, except any worth less than the fee for spending it. Locked outputs can’t be chosen yet. Choose none to let the wallet pick from all.</string>
+    <string name="outputs_empty">No unspent outputs in this account yet.</string>
+    <string name="outputs_row">Address #%1$d · block %2$d</string>
+    <string name="outputs_frozen">Frozen</string>
+    <string name="outputs_limit">Limit reached: at most %1$d outputs per transaction.</string>
+    <string name="outputs_clear">Clear</string>
+    <string name="outputs_linked_title">These outputs came to different addresses</string>
+    <string name="outputs_linked_detail">Spending them together shows on the blockchain that those addresses belong to one wallet.</string>
+    <string name="send_outputs_gone">A chosen output is no longer available. Choose the outputs again.</string>
+    <string name="send_outputs_line">Outputs</string>
+    <plurals name="outputs_chosen">
+        <item quantity="one">%1$d output chosen · %2$s XMR</item>
+        <item quantity="other">%1$d outputs chosen · %2$s XMR</item>
+    </plurals>
+    <plurals name="outputs_n_chosen">
+        <item quantity="one">%d chosen</item>
+        <item quantity="other">%d chosen</item>
+    </plurals>
+    <string name="guide_skip">Skip</string>
+    <string name="guide_start">Get started</string>
+    <string name="guide_position">Step %1$d of %2$d</string>
+    <string name="guide_create_title">Create a wallet</string>
+    <string name="guide_create_text">Tap “Create new wallet”, give it a name and choose a password. The password protects the wallet on this phone; you need it every time you open the wallet.</string>
+    <string name="guide_seed_title">Write down the seed</string>
+    <string name="guide_seed_text">You get 25 words: the seed. Write them on paper, in order, and keep them safe. Moneroid then asks for three of them. If you lose the phone or forget the password, the seed is the way back to your coins. Anyone who has it can spend them.</string>
+    <string name="guide_restore_title">Restore a wallet</string>
+    <string name="guide_restore_text">Already have a seed? Tap “Restore from seed”, type the words and choose a new password. You can also restore from keys.</string>
+    <string name="guide_open_title">Open a wallet</string>
+    <string name="guide_open_text">Have a wallet file from Monero GUI or the CLI? Tap “Open wallet”, then “Open wallet file”. After that, Moneroid goes straight to the wallet you used last and asks for its password.</string>
+    <string name="create_wallet_sub">For your first Monero wallet, or another one.</string>
+    <string name="restore_wallet_sub">Enter the seed words or keys of a wallet you already have.</string>
+    <string name="create_multisig_wallet_sub">Shared by several people, who sign payments together.</string>
+
+    <!-- Shared pop-ups, loading, paging and the swipe to send -->
+    <string name="account_new_title">New account</string>
+    <string name="checking">Checking…</string>
+    <string name="closing">Locking the wallet…</string>
+    <string name="copied">Copied</string>
+    <string name="label">Label</string>
+    <string name="multisig_turn_on">Turn on</string>
+    <string name="node_delete_title">Delete node?</string>
+    <string name="node_proxy_only">Only connect through the proxy</string>
+    <string name="page_next">Next page</string>
+    <string name="page_previous">Previous page</string>
+    <string name="saving">Saving…</string>
+    <string name="send_swipe">Swipe to send</string>
+    <string name="start_open">Open wallet</string>
+    <string name="start_open_sub">A wallet on this phone, or a wallet file.</string>
+    <plurals name="send_swipe_n">
+        <item quantity="one">Swipe to send %1$d transaction</item>
+        <item quantity="other">Swipe to send %1$d transactions</item>
+    </plurals>
+
+    <!-- Settings › Info -->
+    <string name="swipe_release">Release to send</string>
+    <string name="info_licenses">Third-party licenses</string>
+    <string name="licenses_overview">Overview</string>
+    <string name="device_security_good">All checks passed</string>
+    <string name="device_security_warning">Some checks need attention</string>
+    <string name="device_security_bad">Signs of root found</string>
+    <string name="device_security_limits">These are simple checks. Root that hides itself isn’t detected.</string>
+    <string name="check_su">Root access</string>
+    <string name="check_su_ok">No “su” program found</string>
+    <string name="check_su_bad">A “su” program was found: this phone appears to be rooted</string>
+    <string name="check_keys">System signature</string>
+    <string name="check_keys_ok">The system isn’t signed with public test keys</string>
+    <string name="check_keys_bad">The system is signed with public test keys</string>
+    <string name="check_lock">Screen lock</string>
+    <string name="check_lock_ok">Set</string>
+    <string name="check_lock_bad">Not set: anyone holding the phone can use it</string>
+    <string name="check_patch">Security updates</string>
+    <string name="check_patch_ok">Up to date (less than 90 days old)</string>
+    <string name="check_patch_bad">The last security update is more than 90 days old</string>
+    <string name="check_adb">USB debugging</string>
+    <string name="check_adb_ok">Off</string>
+    <string name="check_adb_bad">On: a computer can control this phone</string>
+
+    <!-- Transaction search and filter -->
+    <string name="tx_search_open">Search transactions</string>
+    <string name="tx_search_clear">Clear search</string>
+    <string name="filter_clear">Clear all</string>
+    <string name="filter_show_all">Show all transactions</string>
+    <string name="filter_remove">Remove filter: %1$s</string>
+    <string name="filter_type">Type</string>
+    <string name="filter_status">Status</string>
+    <string name="filter_confirmed">Confirmed</string>
+    <string name="filter_period">Date</string>
+    <string name="filter_any_time">Any time</string>
+    <string name="filter_week">Last 7 days</string>
+    <string name="filter_month">Last 30 days</string>
+    <string name="filter_year">This year</string>
+    <string name="filter_custom">Custom</string>
+    <string name="filter_from">From</string>
+    <string name="filter_to">To</string>
+    <string name="filter_amount">Amount (XMR)</string>
+    <string name="filter_min">Min</string>
+    <string name="filter_max">Max</string>
+    <plurals name="filter_show">
+        <item quantity="one">Show %1$d transaction</item>
+        <item quantity="other">Show %1$d transactions</item>
+    </plurals>
+    <plurals name="filter_active">
+        <item quantity="one">Filter transactions, %1$d filter active</item>
+        <item quantity="other">Filter transactions, %1$d filters active</item>
+    </plurals>
+
+    <!-- Transaction details, named as in Monero GUI -->
+    <string name="tx_details">Transaction details</string>
+    <string name="tx_key">Transaction key</string>
+    <string name="tx_key_reveal">Tap to reveal</string>
+    <string name="tx_date">Date</string>
+    <string name="tx_amount">Amount</string>
+    <string name="tx_address">Address</string>
+    <string name="tx_description">Description</string>
+    <string name="tx_description_edit">Edit description</string>
+    <string name="tx_in">In</string>
+    <string name="tx_to_title">To</string>
+    <string name="tx_address_number">Address #%1$d (%2$s)</string>
+    <string name="tx_recipient_unknown">Unknown recipient</string>
+    <string name="tx_my_wallet">My wallet</string>
+    <string name="tx_amount_unknown">Unknown amount</string>
+    <string name="tx_mined">Mined</string>
+    <string name="tx_mined_yes">Yes</string>
+    <string name="tx_destinations">Destinations</string>
+    <plurals name="tx_recipients">
+        <item quantity="one">%1$d recipient</item>
+        <item quantity="other">%1$d recipients</item>
+    </plurals>
+
+    <!-- Settings › Info › Report a bug -->
+    <string name="bug_report">Report a bug</string>
+    <string name="bug_report_open">Open GitHub</string>
+    <string name="bug_report_text">This opens GitHub in your browser, which doesn’t use Moneroid’s proxy. You need a GitHub account, and everyone can read the report. Never include your seed, keys or password, and leave out addresses and transaction IDs.</string>
+    <string name="bug_report_no_browser">No browser found.</string>
+</resources>

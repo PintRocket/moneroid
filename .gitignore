@@ -1,0 +1,13 @@
+.gradle/
+build/
+.cxx/
+/local.properties
+*.keystore
+*.jks
+.kotlin/
+.idea/
+*.iml
+/native/.cache/
+/native/.work/
+/.dev-build-number
+/dist/

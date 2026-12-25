@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's only network permission is declared here, next to the only code allowed to
+     use it. The isolated wallet process never receives it: isolated UIDs have no
+     network access regardless of the app's permissions. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

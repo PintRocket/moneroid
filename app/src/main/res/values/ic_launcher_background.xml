@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The logo's circle (art/logo.svg). The launcher's mask supplies the shape. -->
+    <color name="ic_launcher_background">#FF000000</color>
+</resources>

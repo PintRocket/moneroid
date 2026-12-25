@@ -1,0 +1,65 @@
+Moneroid build patch 0002: OpenSSL Android configure (backport from Monero master)
+
+Applies on top of 0001. Build files only; no Monero source changes.
+
+OpenSSL 3.0's Configurations/15-android.conf detects NDK r30's prebuilt
+toolchain as a "standalone toolchain" and probes $PATH for
+"<triple>-<CC>". That fails ("no NDK aarch64-linux-android-... on $PATH") because
+CC is already the full path of the API-level-prefixed clang. Master's
+patches/openssl/fix-android.patch removes the probe, so OpenSSL uses the CC that
+depends passes. Copied unchanged from monero-project/monero master
+(contrib/depends/patches/openssl/fix-android.patch), wired up as master does.
+
+diff --git a/contrib/depends/packages/openssl.mk b/contrib/depends/packages/openssl.mk
+index 13e49cd..bce202b 100644
+--- a/contrib/depends/packages/openssl.mk
++++ b/contrib/depends/packages/openssl.mk
+@@ -3,6 +3,7 @@ $(package)_version=3.0.22
+ $(package)_download_path=https://github.com/openssl/openssl/releases/download/openssl-$($(package)_version)
+ $(package)_file_name=$(package)-$($(package)_version).tar.gz
+ $(package)_sha256_hash=67ebca7e50d17383028045486653492195b83db95f8558709701bb47b5c1ef81
++$(package)_patches=fix-android.patch
+ 
+ define $(package)_set_vars
+ $(package)_config_env=AR="$($(package)_ar)" ARFLAGS=$($(package)_arflags) RANLIB="$($(package)_ranlib)" CC="$($(package)_cc)"
+@@ -50,6 +51,7 @@ $(package)_config_opts_x86_64_freebsd=BSD-x86_64
+ endef
+ 
+ define $(package)_preprocess_cmds
++  patch -p1 < $($(package)_patch_dir)/fix-android.patch && \
+   sed -i.old 's|crypto ssl apps util tools fuzz providers doc|crypto ssl util tools providers|' build.info
+ endef
+ 
+diff --git a/contrib/depends/patches/openssl/fix-android.patch b/contrib/depends/patches/openssl/fix-android.patch
+new file mode 100644
+index 0000000..aa6649e
+--- /dev/null
++++ b/contrib/depends/patches/openssl/fix-android.patch
+@@ -0,0 +1,27 @@
++OpenSSL's build system tries to be helpful by constructing the compiler name
++for us. This doesn't work with our setup. Instead, we want it to use
++$($(package)_cc), to ensure certain environment flags are unset.
++
++diff --git a/Configurations/15-android.conf b/Configurations/15-android.conf
++index 41ad9223e0..ea27a3bbba 100644
++--- a/Configurations/15-android.conf
+++++ b/Configurations/15-android.conf
++@@ -124,17 +124,7 @@
++                     $user{RANLIB} = ":";
++                 }
++             } elsif ($is_standalone_toolchain) {
++-                my $cc = $user{CC} // "clang";
++-                # One can probably argue that both clang and gcc should be
++-                # probed, but support for "standalone toolchain" was added
++-                # *after* announcement that gcc is being phased out, so
++-                # favouring clang is considered adequate. Those who insist
++-                # have option to enforce test for gcc with CC=gcc.
++-                if (which("$triarch-$cc") !~ m|^$ndk|) {
++-                    die "no NDK $triarch-$cc on \$PATH";
++-                }
++-                $user{CC} = $cc;
++-                $user{CROSS_COMPILE} = "$triarch-";
+++
++             } elsif ($user{CC} eq "clang") {
++                 die "no NDK clang on \$PATH";
++             } else {

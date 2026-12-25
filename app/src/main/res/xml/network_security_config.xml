@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext off and only system CAs trusted, never user-installed ones. Node certificates are
+     not checked: HTTPS only encrypts, see docs/CONSENT.md "Certificates".
+
+     The one cleartext exception is .onion: Tor encrypts that traffic end to end, and most
+     onion nodes serve plain HTTP. :network refuses plain HTTP to any other host (NodeTarget). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">onion</domain>
+    </domain-config>
+</network-security-config>

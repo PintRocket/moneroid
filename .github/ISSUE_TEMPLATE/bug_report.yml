@@ -1,0 +1,50 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. **Never post your seed, keys or password**, and leave out addresses, transaction IDs and node names.
+        Found a security problem? Use **Security › Report a vulnerability** instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      placeholder: |
+        1. Open …
+        2. Tap …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Moneroid version
+      description: Settings › Info
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      placeholder: Pixel 9, GrapheneOS, Android 17
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection to the node
+      options: [Not connected, Clearnet, Tor or another proxy, It doesn't matter]
+  - type: textarea
+    id: log
+    attributes:
+      label: Error text or network log
+      description: Settings › Log. Remove the node's address first.
+      render: text

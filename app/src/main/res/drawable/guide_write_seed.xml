@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redrawn from a Monero GUI image (BSD 3-Clause; docs/DEPENDENCIES.md "Artwork"). For a dark background. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="130dp"
+    android:height="120dp"
+    android:viewportWidth="130"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#FA6800"
+        android:pathData="M15,0H91a5,5 0 0 1 5,5V115a5,5 0 0 1 -5,5H15a5,5 0 0 1 -5,-5V5a5,5 0 0 1 5,-5z" />
+    <path
+        android:strokeColor="#FDB380"
+        android:strokeLineCap="round"
+        android:strokeWidth="7"
+        android:pathData="M28,20H71M28,42H88M28,56H82M28,70H74" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M79,71L82.5,54.5L96,68zM85,52L106,31L119,44L98,65zM108.5,28.5L113,24a7,7 0 0 1 10,0L126,27a7,7 0 0 1 0,10L121.500,41.500z" />
+</vector>

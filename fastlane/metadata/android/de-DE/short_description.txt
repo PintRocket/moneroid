@@ -1,0 +1,1 @@
+Gehärtete Monero-Wallet, offline zuerst: isolierte Schlüssel, Tor, kein Tracking

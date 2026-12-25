@@ -1,0 +1,24 @@
+Moneroid build patch 0004: build Boost as PIC for Android
+
+Applies on top of 0001-0003. Build files only; no Monero source changes.
+Moneroid's own change (not in upstream v0.18 or master).
+
+Upstream builds Android code into executables, so its Boost recipe adds -fPIC only for
+linux and freebsd hosts. Moneroid links wallet2 and Boost into a shared JNI library
+(libmoneroidjni.so), which requires position-independent code; without it lld fails
+with "relocation R_AARCH64_ADR_PREL_PG_HI21 cannot be used against symbol ...;
+recompile with -fPIC". The other depends packages already get -fPIC from
+hosts/android.mk (0001).
+
+diff --git a/contrib/depends/packages/boost.mk b/contrib/depends/packages/boost.mk
+index 44f5765..e47c95a 100644
+--- a/contrib/depends/packages/boost.mk
++++ b/contrib/depends/packages/boost.mk
+@@ -26,6 +26,7 @@ $(package)_config_libraries=chrono,filesystem,program_options,system,thread,test
+ $(package)_cxxflags=-std=c++11
+ $(package)_cxxflags_linux=-fPIC
+ $(package)_cxxflags_freebsd=-fPIC
++$(package)_cxxflags_android=-fPIC
+ endef
+ 
+ define $(package)_preprocess_cmds

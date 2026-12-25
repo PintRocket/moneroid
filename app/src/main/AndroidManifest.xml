@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- INTERNET comes from :network's manifest. Every permission in the merged manifest is
+         checked against an allowlist at build time (checkManifestPolicy*). These three keep
+         a sync running in the background, with a notification. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Runtime, optional: QR scanning on Send. Asked for only when the scan icon is tapped. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Install-time, no prompt: hides other apps' overlays over this app (Android 12+). -->
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:memtagMode="async"
+        android:nativeHeapZeroInitialized="true"
+        android:enableOnBackInvokedCallback="true"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Moneroid"
+        tools:ignore="UnusedAttribute">
+
+        <!-- Empty task affinity: no other app can place its activity in this app's task. -->
+        <activity
+            android:name=".MainActivity"
+            android:taskAffinity=""
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Runs only while a wallet has blocks left to sync (node/SyncService.kt). -->
+        <service
+            android:name=".node.SyncService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Pulled in by Compose via androidx.profileinstaller. Exported (shell-only DUMP
+             permission) for developer tooling; not needed, so removed from the surface. -->
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            tools:node="remove"
+            tools:ignore="MissingClass" />
+    </application>
+</manifest>

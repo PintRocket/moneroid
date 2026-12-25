@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!--
+          All native wallet code runs here.
+          isolatedProcess: a fresh, random UID per process, with no permissions (so no
+            INTERNET), no access to the app's data directory, and a tighter SELinux
+            domain (isolated_app). Network access is impossible even if wallet2 is
+            compromised; the only way out is the IRpcTransport binder the app hands in.
+          exported=false: only this app can bind.
+          process=":wallet": its own address space, separate from UI and keys.
+        -->
+        <service
+            android:name="com.moneroid.wallet.service.WalletService"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:process=":wallet" />
+    </application>
+</manifest>

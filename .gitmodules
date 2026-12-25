@@ -1,0 +1,3 @@
+[submodule "native/monero"]
+	path = native/monero
+	url = https://github.com/monero-project/monero
