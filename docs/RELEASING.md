@@ -18,6 +18,7 @@ For the maintainer. The release key stays with the maintainer: no script, CI job
 2. Raise `versionCode` and `versionName` in `app/build.gradle.kts`. Fill in `CHANGELOG.md` and
    `fastlane/metadata/android/*/changelogs/<versionCode>.txt`. Commit.
 3. Run the tests (CONTRIBUTING.md), then `scripts/verify-reproducible.sh`. Run `./gradlew --stop` in between.
+   Push, and wait until the CI run is green: it builds with an empty Gradle cache.
 4. `MONEROID_COMMIT=$(git rev-parse HEAD) scripts/build.sh`, then sign `dist/moneroid-<version>-unsigned.apk` on the computer
    that holds the key, with `apksigner` from the Android SDK build tools (it asks for the password):
    `apksigner sign --ks moneroid-release.p12 --ks-key-alias moneroid --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --alignment-preserved true --out moneroid-<version>.apk moneroid-<version>-unsigned.apk`.
