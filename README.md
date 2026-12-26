@@ -80,6 +80,8 @@ flowchart LR
 - **Wallet files** are encrypted with your password and wrapped again with a key from the phone's security hardware, so a
   copied file is useless elsewhere.
 - **Your password** is asked before every payment, and before a seed or key is shown. The wallet locks itself.
+- **The connection to a node:** HTTPS stops eavesdroppers, not someone who can intercept the connection. Use .onion for
+  that ([why](docs/CONSENT.md#certificates)).
 - **Screenshots** and the preview in the app switcher are blocked.
 - **The build fails** if code outside the network module touches the network, or if a permission is added.
 

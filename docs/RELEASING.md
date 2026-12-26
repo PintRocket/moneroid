@@ -9,7 +9,7 @@ For the maintainer. The release key stays with the maintainer: no script, CI job
 - [x] `info_donate_address` is the address Settings › Info shows under "Donations".
 - [x] Release key created, with two offline backups. A lost key means nobody can update the app any more.
 - [x] Certificate fingerprint in [VERIFYING.md](VERIFYING.md).
-- [ ] GitHub: private vulnerability reporting on (Settings › Security), description, topics and
+- [x] GitHub: private vulnerability reporting on (Settings › Security), description, topics and
       `art/social-preview.png` set.
 
 ## Every release
@@ -33,5 +33,7 @@ For the maintainer. The release key stays with the maintainer: no script, CI job
    - receive a small amount, then send it back; compare with a block explorer or Monero GUI
    - export the wallet files and open them in Monero GUI
    - scan a QR code; let the auto-lock run out
-6. Tag and publish: `git tag -s v<version> && git push origin v<version>`. Attach the signed APK and `SHA256SUMS`
-   to the GitHub release, with the changelog and the commit in the text.
+6. Tag the commit the APK was built from, and push the tag before creating the release:
+   `git tag -s v<version> <commit> && git tag -v v<version> && git push origin v<version>`.
+   In GitHub's release form pick that existing tag: a tag created in the form is not signed. Never move a published tag.
+   Attach the signed APK and `SHA256SUMS`, with the changelog and the commit in the text.
