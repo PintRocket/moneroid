@@ -37,3 +37,13 @@ For the maintainer. The release key stays with the maintainer: no script, CI job
    `git tag -s v<version> <commit> && git tag -v v<version> && git push origin v<version>`.
    In GitHub's release form pick that existing tag: a tag created in the form is not signed. Never move a published tag.
    Attach the signed APK and `SHA256SUMS`, with the changelog and the commit in the text.
+
+## F-Droid
+
+F-Droid builds each new tag itself, with the recipe `metadata/com.moneroid.wallet.yml` in
+[fdroiddata](https://gitlab.com/fdroid/fdroiddata). It publishes the APK from the GitHub release if its own build is
+identical. For that:
+
+- `versionCode` and `versionName` in `app/build.gradle.kts` stay plain values.
+- The tag is `v<version>`, on the commit the APK was built from, and the attached APK is `moneroid-<version>.apk`.
+- New packages in `native/Containerfile`, and new NDK or CMake versions, go into the recipe too.

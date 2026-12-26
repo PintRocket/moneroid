@@ -15,9 +15,11 @@ android {
         applicationId = "com.moneroid.wallet"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        // Dev builds: 1000 + the scripts/dev.sh build number, so every published build is newer.
-        versionCode = (findProperty("moneroid.devBuild") as String?)?.toInt()?.plus(1000) ?: 1
+        // Plain values: F-Droid reads both from this file without running Gradle.
+        versionCode = 1
         versionName = "0.1.0"
+        // Dev builds: the scripts/dev.sh build number + 1000, so every published build is newer.
+        (findProperty("moneroid.devBuild") as String?)?.let { versionCode = it.toInt() + 1000 }
         // Settings › Info. From the pinned source tag; the commit comes from the build command
         // (-Pmoneroid.commit=…), not from git, so a source tarball builds the same APK.
         resValue("string", "monero_version", rootProject.file("native/MONERO_VERSION").readText().trim())
